@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualiseur de tri</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+
+  <!-- ===== SIDEBAR GAUCHE ===== -->
+  <aside class="sidebar left-sidebar">
+    <div class="brand">
+      <span class="brand-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="2" y="14" width="4" height="8" rx="1"/><rect x="9" y="9" width="4" height="13" rx="1"/>
+          <rect x="16" y="4" width="4" height="18" rx="1"/>
+        </svg>
+      </span>
+      <div>
+        <h1 class="brand-title">Visualiseur de tri</h1>
+        <p class="brand-sub">Voyez comment les algorithmes trient les données</p>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Choisir un algorithme</label>
+      <div class="select-wrapper">
+        <select id="algoSelect">
+          <option value="bubble">Tri à bulles (Bubble Sort)</option>
+          <option value="selection">Tri par sélection (Selection Sort)</option>
+          <option value="insertion">Tri par insertion (Insertion Sort)</option>
+          <option value="merge">Tri fusion (Merge Sort)</option>
+          <option value="quick">Tri rapide (Quick Sort)</option>
+          <option value="heap">Tri par tas (Heap Sort)</option>
+          <option value="shell">Tri de Shell (Shell Sort)</option>
+          <option value="cocktail">Tri cocktail (Cocktail Sort)</option>
+          <option value="comb">Tri à peigne (Comb Sort)</option>
+          <option value="gnome">Tri gnome (Gnome Sort)</option>
+          <option value="counting">Tri par dénombrement (Counting Sort)</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Taille du tableau</label>
+      <div class="slider-row">
+        <input type="range" id="sizeSlider" min="5" max="60" value="20" />
+        <span id="sizeVal" class="slider-val">20</span>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Vitesse de l'animation</label>
+      <div class="slider-row">
+        <input type="range" id="speedSlider" min="1" max="5" value="3" />
+        <span id="speedLabel" class="slider-val">Moyenne</span>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Données initiales</label>
+      <div class="data-buttons">
+        <button class="data-btn active" data-type="random">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+          Aléatoire
+        </button>
+        <button class="data-btn" data-type="nearly">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Presque triées
+        </button>
+        <button class="data-btn" data-type="sorted">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="8 12 12 16 16 12"/><line x1="12" y1="8" x2="12" y2="16"/></svg>
+          Triées
+        </button>
+        <button class="data-btn" data-type="reversed">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          Inversées
+        </button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Options</label>
+      <div class="toggle-row">
+        <span>Afficher les valeurs</span>
+        <label class="toggle">
+          <input type="checkbox" id="showValues" checked />
+          <span class="toggle-thumb"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <span>Afficher les indices</span>
+        <label class="toggle">
+          <input type="checkbox" id="showIndices" />
+          <span class="toggle-thumb"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <span>Mode sombre</span>
+        <label class="toggle">
+          <input type="checkbox" id="darkMode" checked />
+          <span class="toggle-thumb"></span>
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-reset" id="resetBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.9"/></svg>
+      Réinitialiser
+    </button>
+  </aside>
+
+  <!-- ===== ZONE CENTRALE ===== -->
+  <main class="main-area">
+    <div class="viz-header">
+      <div class="viz-title-wrap">
+        <h2 id="algoTitle">Tri à bulles (Bubble Sort)</h2>
+      </div>
+      <div class="viz-stats">
+        <div class="stat-block">
+          <span class="stat-label">Étape</span>
+          <span id="stepInfo" class="stat-value">0 / 0</span>
+        </div>
+        <div class="progress-bar-outer">
+          <div id="progressBar" class="progress-bar-inner" style="width:0%"></div>
+        </div>
+        <div class="stat-block">
+          <span class="stat-label">Comparaisons :</span>
+          <span id="cmpCount" class="stat-value accent">0</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-label">Échanges :</span>
+          <span id="swpCount" class="stat-value accent">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-area" id="chartArea">
+      <div class="bars-container" id="barsContainer"></div>
+      <div class="x-axis" id="xAxis"></div>
+    </div>
+
+    <div class="legend-row">
+      <span class="legend-item"><span class="legend-dot blue"></span>Éléments fixes</span>
+      <span class="legend-item"><span class="legend-dot red"></span>Comparaison</span>
+      <span class="legend-item"><span class="legend-dot yellow"></span>Échange</span>
+      <span class="legend-item"><span class="legend-dot green"></span>Trié</span>
+      <span class="legend-item"><span class="legend-dot purple"></span>Pivot</span>
+    </div>
+
+    <div class="message-bar" id="messageBar">Cliquez sur Lecture pour démarrer.</div>
+
+    <div class="controls-bar">
+      <button class="ctrl-btn" id="btnBegin" title="Début">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+        Début
+      </button>
+      <button class="ctrl-btn" id="btnPrev" title="Précédent">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><polygon points="11 20 1 12 11 4 11 20"/></svg>
+        Précédent
+      </button>
+      <button class="ctrl-btn primary" id="btnPlay" title="Lecture / Pause">
+        <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        <span id="playLabel">Lecture</span>
+      </button>
+      <button class="ctrl-btn" id="btnNext" title="Suivant">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><polygon points="13 4 23 12 13 20 13 4"/></svg>
+        Suivant
+      </button>
+      <button class="ctrl-btn" id="btnEnd" title="Fin">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        Fin
+      </button>
+    </div>
+  </main>
+
+  <!-- ===== SIDEBAR DROITE ===== -->
+  <aside class="sidebar right-sidebar">
+    <section class="info-section">
+      <h3 class="info-title">À propos de l'algorithme</h3>
+      <p id="algoDesc" class="info-text"></p>
+    </section>
+
+    <section class="info-section">
+      <h3 class="info-title">Pseudo-code</h3>
+      <pre id="algoPseudo" class="pseudo-code"></pre>
+    </section>
+
+    <section class="info-section">
+      <h3 class="info-title">Complexité</h3>
+      <ul id="algoComplexity" class="complexity-list"></ul>
+    </section>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
